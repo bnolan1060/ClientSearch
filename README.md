@@ -50,10 +50,17 @@ cp .env.example .env
    `court_id`, `date_filed`, `cause`, `nature_of_suit`, `absolute_url`,
    `party_types[].name`, `recap_documents[].filepath_local`, etc.) doesn't
    match, fix `fetch_filings.py` / `extract_defendants.py` accordingly.
-   In particular, double check `extract_defendants.py`'s
-   `RECAP_STORAGE_BASE_URL` — the code was written without being able to
-   see a live RECAP document response, so that base URL is a best guess
-   and is flagged with a `TODO` in the source.
+
+   All of the above field names, plus `extract_defendants.py`'s
+   `RECAP_STORAGE_BASE_URL` (`https://storage.courtlistener.com/` +
+   `filepath_local`), have been confirmed against a live run — a real
+   complaint PDF was fetched and verified byte-for-byte (`file_size`
+   matched, PDF parsed correctly). One live-only bug this surfaced and
+   fixed: `/docket-entries/?order_by=date_filed` does **not** reliably
+   return entry #1 (the complaint) first — many entries share the same
+   `date_filed`, so the tie-break order can put a later entry (e.g.
+   "Summons Issued") ahead of it. `get_complaint_link` now explicitly picks
+   the entry with the lowest `entry_number` instead of trusting API order.
 
 ## 3. LinkedIn connections export
 

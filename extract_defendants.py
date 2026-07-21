@@ -3,10 +3,10 @@ to the complaint — or, if the complaint PDF isn't in RECAP's archive, a
 clearly-labeled fallback link to the docket page instead.
 """
 
-# TODO: verify this against a real /docket-entries/ response via test_api.py.
-# CourtListener may serve RECAP document binaries from a storage subdomain
-# rather than www.courtlistener.com — confirm the real filepath_local -> URL
-# mapping before relying on complaint PDF links.
+# Confirmed against a live /docket-entries/ response (2026-07-21): RECAP PDFs
+# are served from this storage subdomain, e.g. filepath_local
+# "recap/gov.uscourts.ded.93843/gov.uscourts.ded.93843.1.0.pdf" resolves at
+# RECAP_STORAGE_BASE_URL + that path and returns the actual PDF.
 RECAP_STORAGE_BASE_URL = "https://storage.courtlistener.com/"
 COURTLISTENER_BASE_URL = "https://www.courtlistener.com"
 
@@ -60,8 +60,14 @@ def get_complaint_link(client, docket_id, absolute_url):
     entries = client.get_all_pages(
         "/docket-entries/", params={"docket": docket_id, "order_by": "date_filed"}
     )
-    if entries:
-        first_entry = entries[0]
+    # Confirmed live: multiple entries commonly share the same date_filed (the
+    # day the case opened), so order_by=date_filed alone does not put entry
+    # #1 first — the API's tie-break order can put e.g. "Summons Issued"
+    # ahead of the complaint. Pick the lowest entry_number explicitly instead
+    # of trusting API order; entries with no entry_number sort last.
+    numbered_entries = [e for e in entries if e.get("entry_number") is not None]
+    first_entry = min(numbered_entries, key=lambda e: e["entry_number"], default=None)
+    if first_entry:
         for doc in first_entry.get("recap_documents", []):
             if doc.get("is_available") and doc.get("filepath_local"):
                 return {
