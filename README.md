@@ -121,21 +121,29 @@ Useful flags:
   to `data/Connections.csv`).
 - `--out-base DIR` — write `reports/`, `drafts/`, and `logs/` under `DIR`
   instead of the repo root. `sample_run/` was generated with
-  `--out-base sample_run`.
+  `--out-base sample_run`. Note: for a real (non-`--mock`) run this does
+  **not** move `data/seen_dockets.json` — see `--state-path` below.
+- `--state-path PATH` — override where the seen-dockets state file is
+  read/written. Defaults to `data/seen_dockets.json` for a real run (or
+  `<out-base>/seen_dockets.json` for `--mock`). Use this for a live test
+  pass against the real API so it doesn't mark real dockets "seen" in your
+  actual state file before you're ready.
 - `--preview-summary` — write the composed summary email to a `.txt` file
   instead of actually sending it. Useful the first few times you run this
   for real, before you're confident in the output.
 
 A real first pass, once you have your API key and are on a machine with
-network access:
+network access — the `--state-path` here keeps it from touching your real
+`data/seen_dockets.json` on this trial run:
 
 ```bash
-python main.py --since-days 7 --preview-summary
+python main.py --since-days 7 --preview-summary --state-path /tmp/seen_dockets.trial.json
 ```
 
 Check `reports/<date>_matches.csv`, the files under `drafts/`, and
-`summary_email_preview.txt`. Once you're happy, drop `--preview-summary` so
-future runs actually email the summary.
+`summary_email_preview.txt`. Once you're happy with the output, drop
+`--state-path` and `--preview-summary` so real runs use
+`data/seen_dockets.json` and actually send the summary email.
 
 ## 7. Scheduling
 
@@ -196,27 +204,32 @@ contact data. Run this after any change to `send_summary.py` or
 
 ## Known limitations
 
-- **The free-tier API rate limit is tight enough to slow down a batch run.**
-  Confirmed live: pulling detail data (`/dockets/`, `/parties/`,
-  `/docket-entries/`) for a day with a couple dozen new filings tripped 429s
-  on nearly every request, with the server's `Retry-After` header often
-  pointing at the next full-minute boundary. `courtlistener_client.py`
-  retries on 429 and always honors `Retry-After` rather than crashing or
-  hammering the API, so the run will still finish correctly — but on a
-  heavy day it can take noticeably longer than a few seconds. This wasn't
-  something the docs made obvious; it only showed up under a real run. If
-  it's consistently slow for you, consider a smaller `--since-days` window
-  so each run has fewer new dockets to fetch detail for.
 - **Federal filings only.** CourtListener/RECAP only covers federal court
   dockets. Many trade secret cases (and some patent-adjacent disputes) are
   filed in state court and will never appear here. This tool cannot see
   those.
-- **Trade secret detection is a keyword heuristic**, not a real category —
-  federal case data has no clean nature-of-suit code for trade secrets.
-  The query searches for `"trade secret"`, `DTSA`, or `1836` (the DTSA
-  statute citation) in full text. This will have both false positives
-  (cases that mention trade secrets in passing) and false negatives (cases
-  that don't use those exact terms).
+- **Case discovery is filtered by exact Nature-of-Suit (NOS) code, not a
+  keyword heuristic.** This was originally built as a full-text keyword
+  search ("trade secret" / DTSA / the 18 U.S.C. § 1836 citation) because no
+  clean NOS code was assumed to exist for trade secret cases. Live testing
+  against the real API disproved that: the federal JS-44 civil cover sheet
+  has had an official NOS code for DTSA trade secret claims since 2016, and
+  CourtListener's `/search/` endpoint accepts `nature_of_suit` as a direct
+  filter. `fetch_filings.py` now queries exactly three codes — `830`
+  (Patent), `835` (Patent – ANDA), `880` (Defend Trade Secrets Act of
+  2016) — instead of full-text search. This is precise, not a heuristic:
+  it matches the docket's own official NOS classification, so there's no
+  keyword false-positive/negative risk on the discovery side anymore. (The
+  remaining risk is upstream: a case is only found here if the filer coded
+  the NOS field correctly on PACER, which is generally reliable but not
+  guaranteed.) This also cut the number of candidate filings — and
+  therefore the number of downstream per-docket detail calls — by roughly
+  10x in live testing (from ~20/day to ~2/day in one comparison), which in
+  turn made CourtListener's rate limit essentially a non-issue in the same
+  testing (a run that previously took minutes of backoff waiting completed
+  in a few seconds with zero 429s). `courtlistener_client.py` still retries
+  on 429 with backoff (honoring `Retry-After`) as a safety net for a heavy
+  filing day, but it's no longer the common case.
 - **Fuzzy matching is approximate.** `rapidfuzz` scores are not proof of
   identity — a >90 score can still be a coincidental near-match (e.g. two
   unrelated companies with similar names), and a real match can score
@@ -267,7 +280,7 @@ contact data. Run this after any change to `send_summary.py` or
 ```
 courtlistener_client.py   Authenticated CourtListener v4 client
 test_api.py                Live API sanity check — run this first
-fetch_filings.py           /search/?type=r queries (patent + trade secret)
+fetch_filings.py           /search/?type=r filtered by NOS code (830/835/880)
 extract_defendants.py      /parties/ + /docket-entries/ -> defendants + complaint link
 match_contacts.py          rapidfuzz matching against data/Connections.csv
 draft_email.py             Draft-only .txt outreach emails

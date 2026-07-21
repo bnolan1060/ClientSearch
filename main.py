@@ -64,9 +64,12 @@ def run(args, run_date):
 
     reports_dir = Path(args.out_base) / "reports"
     drafts_dir = Path(args.out_base) / "drafts"
-    state_path = (
-        Path(args.out_base) / "seen_dockets.json" if args.mock else state.DEFAULT_STATE_PATH
-    )
+    if args.state_path:
+        state_path = Path(args.state_path)
+    elif args.mock:
+        state_path = Path(args.out_base) / "seen_dockets.json"
+    else:
+        state_path = state.DEFAULT_STATE_PATH
 
     seen_docket_ids = _step("load_state", state.load_seen_dockets, state_path)
     since = date.today() - timedelta(days=args.since_days)
@@ -135,6 +138,16 @@ def parse_args():
     parser.add_argument("--since-days", type=int, default=DEFAULT_LOOKBACK_DAYS)
     parser.add_argument("--connections-csv", default=match_contacts.DEFAULT_CONNECTIONS_PATH)
     parser.add_argument("--out-base", default=".", help="Base dir for reports/, drafts/, logs/")
+    parser.add_argument(
+        "--state-path",
+        default=None,
+        help=(
+            "Override the seen-dockets state file path. Defaults to "
+            "data/seen_dockets.json for a real run (or <out-base>/seen_dockets.json "
+            "for --mock). Use this for a live test run against the real API so it "
+            "doesn't write into your real state file."
+        ),
+    )
     parser.add_argument(
         "--mock",
         action="store_true",

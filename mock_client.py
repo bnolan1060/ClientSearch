@@ -15,8 +15,8 @@ class MockCourtListenerClient:
     def get(self, path, params=None):
         params = params or {}
         if path == "/search/":
-            query = (params.get("q") or "").lower()
-            fname = "search_trade_secret.json" if "trade secret" in query else "search_patent.json"
+            nos = str(params.get("nature_of_suit") or "")
+            fname = "search_trade_secret.json" if nos == "880" else "search_patent.json"
             return self._load(fname)
         if path.startswith("/dockets/"):
             docket_id = path.strip("/").split("/")[1]
