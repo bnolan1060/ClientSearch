@@ -196,6 +196,17 @@ contact data. Run this after any change to `send_summary.py` or
 
 ## Known limitations
 
+- **The free-tier API rate limit is tight enough to slow down a batch run.**
+  Confirmed live: pulling detail data (`/dockets/`, `/parties/`,
+  `/docket-entries/`) for a day with a couple dozen new filings tripped 429s
+  on nearly every request, with the server's `Retry-After` header often
+  pointing at the next full-minute boundary. `courtlistener_client.py`
+  retries on 429 and always honors `Retry-After` rather than crashing or
+  hammering the API, so the run will still finish correctly — but on a
+  heavy day it can take noticeably longer than a few seconds. This wasn't
+  something the docs made obvious; it only showed up under a real run. If
+  it's consistently slow for you, consider a smaller `--since-days` window
+  so each run has fewer new dockets to fetch detail for.
 - **Federal filings only.** CourtListener/RECAP only covers federal court
   dockets. Many trade secret cases (and some patent-adjacent disputes) are
   filed in state court and will never appear here. This tool cannot see
