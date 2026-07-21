@@ -1,0 +1,21 @@
+# Secrets
+.env
+
+# Runtime state and generated output (may contain PII / confidential BD info)
+# Anchored to repo root so sample_run/reports, sample_run/drafts etc. (the
+# committed demo output) aren't swept up too.
+/data/Connections.csv
+/data/seen_dockets.json
+/reports/
+/drafts/
+/logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# OS
+.DS_Store

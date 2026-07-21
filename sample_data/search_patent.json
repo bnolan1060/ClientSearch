@@ -1,0 +1,23 @@
+{
+  "count": 2,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "docket_id": 1001,
+      "caseName": "Nimbus Optics, Inc. v. Vertex Cascade Robotics LLC",
+      "court": "N.D. Cal.",
+      "dateFiled": "2026-07-15",
+      "docketNumber": "3:26-cv-04521",
+      "absolute_url": "/docket/1001/nimbus-optics-inc-v-vertex-cascade-robotics-llc/"
+    },
+    {
+      "docket_id": 1003,
+      "caseName": "Kestrel Aerospace Dynamics v. Foothill Materials Co. et al.",
+      "court": "S.D.N.Y.",
+      "dateFiled": "2026-07-19",
+      "docketNumber": "1:26-cv-06110",
+      "absolute_url": "/docket/1003/kestrel-aerospace-dynamics-v-foothill-materials-co-et-al/"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "count": 2,
+  "next": null,
+  "previous": null,
+  "results": [
+    { "name": "Solara Biosciences Corp.", "party_types": [{ "name": "Plaintiff" }] },
+    { "name": "Redline Analytics Group Inc.", "party_types": [{ "name": "Defendant" }] }
+  ]
+}

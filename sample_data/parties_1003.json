@@ -1,0 +1,10 @@
+{
+  "count": 3,
+  "next": null,
+  "previous": null,
+  "results": [
+    { "name": "Kestrel Aerospace Dynamics", "party_types": [{ "name": "Plaintiff" }] },
+    { "name": "Foothill Materials Co.", "party_types": [{ "name": "Defendant" }] },
+    { "name": "John Q. Smith", "party_types": [{ "name": "Defendant" }] }
+  ]
+}

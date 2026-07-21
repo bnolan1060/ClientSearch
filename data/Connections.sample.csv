@@ -1,0 +1,12 @@
+Notes:
+"When exporting your connection data, you may notice that some of the email addresses are missing. This is because your connections have set their email address sharing preference to not share their email address with people they are connected to on LinkedIn. Learn more about this change and how to help your connections import their email addresses at https://www.linkedin.com/help/linkedin/answer/a1339364"
+
+First Name,Last Name,URL,Email Address,Company,Position,Connected On
+Alice,Wong,https://www.linkedin.com/in/alicewong,,Vertex Cascade Robotics LLC,VP Engineering,9-Jul-26
+Marcus,Diallo,https://www.linkedin.com/in/marcusdiallo,marcus.diallo@example.com,Redline Analytics Grp,General Counsel,2-Jun-25
+Priya,Natarajan,https://www.linkedin.com/in/priyanatarajan,,Summit Fintech Partners,COO,14-Mar-24
+Tom,Reilly,https://www.linkedin.com/in/tomreilly,,,Retired,1-Jan-20
+Dana,Okafor,https://www.linkedin.com/in/danaokafor,dana.okafor@example.com,Blue Harbor Legal Group,Partner,22-Nov-23
+Wei,Chen,https://www.linkedin.com/in/weichen,,Greenfield Manufacturing Co.,Director of Operations,30-Aug-22
+Sofia,Martinez,https://www.linkedin.com/in/sofiamartinez,,"Nimbus Optics, Inc.",Paralegal,18-Feb-26
+Liam,O'Brien,https://www.linkedin.com/in/liamobrien,,Vertex Cascade Robotics,Sales Director,5-May-21

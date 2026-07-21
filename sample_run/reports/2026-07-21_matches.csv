@@ -1,0 +1,4 @@
+Case Name,Court,Filing Date,Case Type,Defendant,Complaint/Docket Link,Matched Contact,Contact Position,Match Confidence,Draft Email Path
+"Nimbus Optics, Inc. v. Vertex Cascade Robotics LLC",cand,2026-07-15,Patent,Vertex Cascade Robotics LLC,https://storage.courtlistener.com/recap/gov.uscourts.cand.412345/gov.uscourts.cand.412345.1.0.pdf,Alice Wong,VP Engineering,high,sample_run/drafts/1001_vertex_cascade_robotics_llc.txt
+"Nimbus Optics, Inc. v. Vertex Cascade Robotics LLC",cand,2026-07-15,Patent,Vertex Cascade Robotics LLC,https://storage.courtlistener.com/recap/gov.uscourts.cand.412345/gov.uscourts.cand.412345.1.0.pdf,Liam O'Brien,Sales Director,high,sample_run/drafts/1001_vertex_cascade_robotics.txt
+Solara Biosciences Corp. v. Redline Analytics Group Inc.,ded,2026-07-17,Trade Secret,Redline Analytics Group Inc.,https://www.courtlistener.com/docket/1002/solara-biosciences-corp-v-redline-analytics-group-inc/,Marcus Diallo,General Counsel,medium,

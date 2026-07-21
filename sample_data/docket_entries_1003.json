@@ -1,0 +1,19 @@
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "entry_number": 1,
+      "date_filed": "2026-07-19",
+      "description": "COMPLAINT for Patent Infringement",
+      "recap_documents": [
+        {
+          "document_number": 1,
+          "is_available": true,
+          "filepath_local": "recap/gov.uscourts.nysd.556677/gov.uscourts.nysd.556677.1.0.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "count": 2,
+  "next": null,
+  "previous": null,
+  "results": [
+    { "name": "Nimbus Optics, Inc.", "party_types": [{ "name": "Plaintiff" }] },
+    { "name": "Vertex Cascade Robotics LLC", "party_types": [{ "name": "Defendant" }] }
+  ]
+}

@@ -1,0 +1,14 @@
+2026-07-21 00:22:42,695 INFO main: Step: load_state
+2026-07-21 00:22:42,695 INFO main: Step: fetch_filings
+2026-07-21 00:22:42,695 INFO main: Found 3 candidate filings not already seen.
+2026-07-21 00:22:42,695 INFO main: Step: extract_defendants
+2026-07-21 00:22:42,696 INFO main: 3 cases had at least one company defendant.
+2026-07-21 00:22:42,696 INFO main: Step: load_connections
+2026-07-21 00:22:42,700 INFO main: Step: match_contacts
+2026-07-21 00:22:42,702 INFO main: 3 total matches (2 high-confidence).
+2026-07-21 00:22:42,703 INFO main: Step: draft_email
+2026-07-21 00:22:42,703 INFO main: Step: generate_report
+2026-07-21 00:22:42,703 INFO main: Report written to sample_run/reports/2026-07-21_matches.csv
+2026-07-21 00:22:42,703 INFO main: Step: update_state
+2026-07-21 00:22:42,704 INFO main: Summary email preview (not sent) written to sample_run/summary_email_preview.txt
+2026-07-21 00:22:42,704 INFO main: Summary email not sent.
